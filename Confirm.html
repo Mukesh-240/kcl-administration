@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+<base target="_top">
+<meta charset="utf-8">
+<style>
+  body { font-family: system-ui, Arial, sans-serif; margin: 0; background: #f2f2f2; color: #111; font-size: 18px; line-height: 1.5; }
+  .box { background: #fff; margin: 16px; padding: 20px; border-radius: 10px; }
+  h1 { font-size: 24px; margin: 0 0 8px; }
+  .status { display: inline-block; padding: 6px 14px; border-radius: 8px; color: #fff; font-weight: bold; }
+  .ontime { background: #1b7f3b; }
+  .late { background: #b3261e; }
+  .big { font-size: 40px; font-weight: bold; margin: 12px 0 0; }
+  .note { color: #444; font-size: 16px; }
+</style>
+</head>
+<body>
+<div class="box">
+  <h1>Checklist received</h1>
+  <p><?= d.name ?> &middot; Shift <?= d.shift ?> &middot; <?= d.date ?></p>
+  <p><span class="status <?= d.score.status === 'Late' ? 'late' : 'ontime' ?>"><?= d.score.status ?></span>
+    <? if (d.score.minutes_late > 0) { ?> by <?= d.score.minutes_late ?> min<? } ?></p>
+  <p class="big"><?= d.score.tasks_done ?> / <?= d.score.tasks_total - d.score.na_count ?> done</p>
+  <p>Completion: <?= d.score.completion_pct === null ? 'n/a (all tasks NA)' : d.score.completion_pct + '%' ?>
+    <? if (d.score.na_count) { ?> &middot; <?= d.score.na_count ?> NA<? } ?></p>
+  <? if (d.updated) { ?><p class="note">This replaced your earlier entry for this shift.</p><? } ?>
+  <p class="note">You can close this page.</p>
+</div>
+</body>
+</html>

@@ -1,0 +1,27 @@
+# Credentials — never commit
+.clasprc.json
+**/.clasprc.json
+*.credentials.json
+credentials.json
+client_secret*.json
+token.json
+
+# Local deploy info (script id, URLs)
+.clasp.json
+DEPLOY_NOTES.md
+
+# Client data and prompts
+data/*.csv
+PROMPT*.md
+KCL activity bot - Claude Code prompt*
+
+# Tooling / mock harness
+node_modules/
+harness.js
+run.js
+day*.js
+chk.js
+.superdesign
+
+# Client workbooks (names, phone numbers): never committed
+*.xlsx

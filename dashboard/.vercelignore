@@ -1,0 +1,10 @@
+# Never upload secrets, keys or local build output to Vercel.
+.env*
+!.env.example
+*.json.key
+*-key.json
+*service-account*.json
+node_modules/
+.next/
+.superdesign/
+*.tsbuildinfo

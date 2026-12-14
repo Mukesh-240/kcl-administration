@@ -1,0 +1,7 @@
+# Netlify (free plan). Secrets live only in Netlify env vars.
+[build]
+  command = "npm run build"
+  publish = ".next"
+
+[[plugins]]
+  package = "@netlify/plugin-nextjs"

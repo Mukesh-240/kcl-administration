@@ -1,0 +1,69 @@
+@import "tailwindcss";
+
+/* Quiet enterprise theme (Linear / Attio / modern Jira): neutral greys, hairline borders, one cobalt
+   for actions and selection. No tints, stripes or gradients; status is a small dot plus a word. Status colours are reserved for state and always ship with a label.
+   Status set validated with the dataviz script on #fff: CVD separation, normal-vision floor and 3:1 contrast all pass. */
+@theme {
+  --color-bg: #f7f7f8;
+  --color-card: #ffffff;
+  --color-card2: #fafafa;
+  --color-hover: #f2f2f4;
+  --color-line: #e6e6e9;
+  --color-ink: #18181b;
+  --color-mute: #6b6b76;
+  --color-accent: #2557d6;
+  --color-accent-soft: #eef2fd;
+  --color-nav: #0b1f3a;
+  --color-good: #1f845a;
+  --color-warn: #b38600;
+  --color-bad: #c9372c;
+  --color-info: #1d7afc;
+  --font-sans: var(--font-plex), "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  --animate-rise: rise 0.28s ease-out both;
+  --animate-grow-y: grow-y 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  --animate-grow-x: grow-x 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  --animate-shimmer: shimmer 1.4s linear infinite;
+
+  @keyframes rise { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+  @keyframes grow-y { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+  @keyframes grow-x { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  @keyframes shimmer { from { background-position: -200% 0; } to { background-position: 200% 0; } }
+}
+
+html { color-scheme: light; }
+body {
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Panel: the one surface style. Name kept so every page picks it up. */
+.glass {
+  background: var(--color-card);
+  border: 1px solid var(--color-line);
+  border-radius: 10px;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.04);
+}
+.skeleton {
+  background: linear-gradient(90deg, #efeff1, #f7f7f8, #efeff1);
+  background-size: 200% 100%;
+  animation: var(--animate-shimmer);
+}
+.stagger > * { animation: var(--animate-rise); }
+.stagger > *:nth-child(2) { animation-delay: 30ms; }
+.stagger > *:nth-child(3) { animation-delay: 60ms; }
+.stagger > *:nth-child(4) { animation-delay: 90ms; }
+.stagger > *:nth-child(n + 5) { animation-delay: 120ms; }
+
+h1, h2 { text-wrap: balance; }
+p { text-wrap: pretty; }
+select, input { background-color: var(--color-card); color: var(--color-ink); }
+:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 1px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-delay: 0ms !important; transition-duration: 0.01ms !important; }
+}

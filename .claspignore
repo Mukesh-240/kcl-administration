@@ -1,0 +1,7 @@
+# Push ONLY Apps Script source: .gs, .html and the manifest. Everything else stays local.
+**/**
+!*.gs
+!*.html
+!appsscript.json
+# The Next.js dashboard is not Apps Script.
+dashboard/**
